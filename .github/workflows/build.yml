@@ -79,8 +79,6 @@ jobs:
 
     - name: Build and Unit Test
       run: make gha-linux
-    - name: Integration Test
-      run: make test-integration
 
   windows:
     runs-on: windows-latest

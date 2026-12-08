@@ -6,6 +6,7 @@ import (
 	"errors"
 	"os"
 	"path/filepath"
+	"runtime"
 	"testing"
 
 	"github.com/stretchr/testify/require"
@@ -91,6 +92,10 @@ func TestRespondGetIconsErrors(t *testing.T) {
 }
 
 func TestGopassStorePath(t *testing.T) { //nolint:paralleltest
+	if runtime.GOOS == "windows" {
+		t.Skip("the stand-in gopass is a shell script")
+	}
+
 	bin := t.TempDir()
 	gopass := "#!/bin/sh\n[ \"$*\" = 'config mounts.path' ] && echo '~/stores/root'\n"
 	require.NoError(t, os.WriteFile(filepath.Join(bin, "gopass"), []byte(gopass), 0o700)) //nolint:gosec
