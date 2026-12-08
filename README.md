@@ -8,7 +8,7 @@
 
 ## Install pilar
 
-`brew install elpasaporte/tap/puente-host` builds pilar from a tag of this repository, then `puente-setup install` registers it with your browsers as `com.justwatch.gopass`. The manifest keeps gopass-jsonapi's name and IDs, so gopassbridge works with pilar too. Without Homebrew, `make build` writes the `pilar` binary.
+`brew install elpasaporte/tap/puente-host` installs the pilar binary of the newest release, then `puente-setup install` registers it with your browsers as `com.justwatch.gopass`. The manifest keeps gopass-jsonapi's name and IDs, so gopassbridge works with pilar too. Without Homebrew, take `pilar_<os>_<arch>.tar.gz` from a [release](https://github.com/elpasaporte/pilar/releases), or run `make build`.
 
 ## Versions
 
