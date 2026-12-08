@@ -1,4 +1,4 @@
-module github.com/gopasspw/gopass-jsonapi
+module github.com/elpasaporte/pilar
 
 go 1.26.0
 

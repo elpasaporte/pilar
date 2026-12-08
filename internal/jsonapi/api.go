@@ -20,6 +20,9 @@ type API struct {
 	// passkey. Without it no passkey is created or used. A confirmation is
 	// a test of user presence, see passkey.ConsentByConfirmation.
 	Confirm passkey.ConfirmFunc
+	// StorePath returns the folder of the root store, where getIcons reads
+	// the icons file. Without it gopass is asked.
+	StorePath StorePathFunc
 }
 
 // New creates a new instance of the JSON API.

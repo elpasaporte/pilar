@@ -7,7 +7,7 @@ import (
 	"strings"
 
 	"github.com/blang/semver"
-	"github.com/gopasspw/gopass-jsonapi/internal/jsonapi"
+	"github.com/elpasaporte/pilar/internal/jsonapi"
 	"github.com/gopasspw/gopass/pkg/gopass"
 	"github.com/urfave/cli/v3"
 )

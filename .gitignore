@@ -15,5 +15,6 @@
 # vendor/
 
 gopass-jsonapi*
+/pilar
 dist/
 .vscode/

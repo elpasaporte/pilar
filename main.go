@@ -14,7 +14,7 @@ import (
 )
 
 const (
-	name = "gopass-jsonapi"
+	name = "pilar"
 )
 
 // Version is the released version of gopass.
@@ -53,7 +53,7 @@ func main() {
 	app := &cli.Command{}
 	app.Name = name
 	app.Version = getVersion().String()
-	app.Usage = "Setup and run gopass-jsonapi as native messaging hosts, e.g. for browser plugins"
+	app.Usage = "Setup and run pilar, the gopass native messaging host of puente and other browser plugins"
 	app.EnableShellCompletion = true
 	app.Action = func(ctx context.Context, c *cli.Command) error {
 		if strings.HasSuffix(os.Args[0], "native_host") || strings.HasSuffix(os.Args[0], "native_host.exe") {

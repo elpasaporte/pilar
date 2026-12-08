@@ -9,7 +9,7 @@ import (
 	"time"
 
 	"github.com/blang/semver"
-	"github.com/gopasspw/gopass-jsonapi/internal/jsonapi"
+	"github.com/elpasaporte/pilar/internal/jsonapi"
 	"github.com/gopasspw/gopass/pkg/ctxutil"
 	"github.com/gopasspw/gopass/pkg/gopass/apimock"
 	"github.com/gopasspw/gopass/pkg/passkey"

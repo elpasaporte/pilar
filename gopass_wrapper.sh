@@ -10,4 +10,4 @@ fi
 export PATH="$PATH:/usr/local/bin" # required on MacOS/brew
 export GPG_TTY="$(tty)"
 
-exec gopass-jsonapi listen
+exec pilar listen

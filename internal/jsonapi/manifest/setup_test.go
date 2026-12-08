@@ -33,7 +33,7 @@ func TestRender(t *testing.T) {
         "chrome-extension://kkhfnlkhiapbiehimabddjbimfaijdhk/"
     ]
 }`
-	w, m, err := Render("chrome", binDir, "gopass-jsonapi", true)
+	w, m, err := Render("chrome", binDir, "pilar", true)
 	require.NoError(t, err)
 	assert.Equal(t, wrapperGolden, string(w))
 	assert.Equal(t, manifestGolden, string(m))

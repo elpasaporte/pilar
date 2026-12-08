@@ -11,7 +11,7 @@ import (
 	"path/filepath"
 
 	"github.com/fatih/color"
-	"github.com/gopasspw/gopass-jsonapi/internal/jsonapi/manifest"
+	"github.com/elpasaporte/pilar/internal/jsonapi/manifest"
 	"github.com/gopasspw/gopass/pkg/termio"
 	"github.com/urfave/cli/v3"
 	"golang.org/x/sys/windows/registry"

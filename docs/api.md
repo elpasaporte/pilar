@@ -144,6 +144,29 @@ A passkey can only be used by the site it was created for. `gopass-jsonapi` enfo
 
 The private key of a passkey never leaves `gopass-jsonapi`. The other requests do not return it either: `getData` leaves out the `passkey` field of a secret and `copyToClipboard` refuses to copy it.
 
+### `getIcons`
+
+pilar only, not in gopass-jsonapi. Returns the folder icons of the root store from its `.icons.json`, the file pasaporte-android writes and gopass ignores. `icon` is a [Lucide](https://lucide.dev/icons) name and `color` is one of `red`, `orange`, `yellow`, `green`, `cyan`, `blue`, `purple`, `pink` and `gray`. A store without the file returns no folders. An entry whose icon is not a well-formed Lucide name, or whose folder name has a slash, is left out; an unknown colour is dropped. The root store's folder comes from `gopass config mounts.path`.
+
+#### Request
+
+```json
+{
+  "type": "getIcons"
+}
+```
+
+#### Response
+
+```json
+{
+  "folders": {
+    "aws": { "icon": "cloud", "color": "orange" },
+    "wifi": { "icon": "wifi", "color": "cyan" }
+  }
+}
+```
+
 ### User consent
 
 No passkey is created or used without the consent of the user. `gopass-jsonapi` asks for it itself, with the `pinentry` program that is also used to ask for passphrases, so that neither a web page nor the extension can sign in on behalf of the user unnoticed. The requests `passkeyCreate` and `passkeyGet` therefore block until the user answered, until the `timeout` of the options has passed, or until the browser closes the connection. The timeout is at least 5 and at most 10 minutes. If there is no way to ask the user, e.g. because there is no `pinentry` or it can not show a dialog, the requests fail with `fallback` set.

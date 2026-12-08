@@ -18,8 +18,8 @@ export PATH="$PATH:/usr/local/bin" # required on MacOS/brew
 export PATH="$PATH:/usr/local/MacGPG2/bin" # required on MacOS/GPGTools GPGSuite
 export GPG_TTY="$(tty)"
 
-# Uncomment to debug gopass-jsonapi
-# export GOPASS_DEBUG_LOG=/tmp/gopass-jsonapi.log
+# Uncomment to debug pilar
+# export GOPASS_DEBUG_LOG=/tmp/pilar.log
 
 if [ -f ~/.gpg-agent-info ] && [ -n "$(pgrep gpg-agent)" ]; then
 	source ~/.gpg-agent-info
@@ -101,9 +101,9 @@ func gopassPath(global bool) string {
 		}
 	}
 
-	if gpp, err := exec.LookPath("gopass-jsonapi"); err == nil {
+	if gpp, err := exec.LookPath("pilar"); err == nil {
 		return gpp
 	}
 
-	return "gopass-jsonapi"
+	return "pilar"
 }

@@ -1,3 +1,21 @@
+# pilar
+
+![El Pasaporte logo: a passport with a key on its cover, on a night-blue tile](https://raw.githubusercontent.com/elpasaporte/.github/main/brand/app-icon.svg)
+
+*Pilar* is Spanish for "pillar", the support a bridge stands on. pilar is the native-messaging host of [El Pasaporte](https://github.com/elpasaporte): a copy of [gopass-jsonapi](https://github.com/gopasspw/gopass-jsonapi) that [puente](https://github.com/elpasaporte/puente), the browser extension, talks to. It answers every message gopass-jsonapi answers, in the same way, and adds the ones El Pasaporte needs:
+
+- `getIcons` returns the folder icons of the store's `.icons.json`, the file [pasaporte-android](https://github.com/elpasaporte/pasaporte-android) writes, so puente shows the same icon and colour for each folder. [docs/api.md](docs/api.md) has the message.
+
+## Install pilar
+
+`brew install elpasaporte/tap/puente-host` builds pilar from a tag of this repository, then `puente-setup install` registers it with your browsers as `com.justwatch.gopass`. The manifest keeps gopass-jsonapi's name and IDs, so gopassbridge works with pilar too. Without Homebrew, `make build` writes the `pilar` binary.
+
+## Versions
+
+A tag `vX.Y.Z-pilar.N` is the Nth release of pilar on gopass-jsonapi `X.Y.Z`, the version in `VERSION`. pilar reports `X.Y.Z` to `getVersion`, as gopass-jsonapi does, because extensions compare it with the gopass version they need.
+
+The rest of this file is gopass-jsonapi's own README, kept as upstream wrote it.
+
 # JSON API
 
 `gopass-jsonapi` enables communication with gopass via JSON messages.

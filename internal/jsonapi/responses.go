@@ -56,6 +56,8 @@ func (api *API) sendResponse(ctx context.Context, buf []byte) error {
 		return api.respondPasskeyQuery(ctx, buf)
 	case "passkeyGet":
 		return api.respondPasskeyGet(ctx, buf)
+	case "getIcons":
+		return api.respondGetIcons(ctx)
 	default:
 		return fmt.Errorf("unknown message of type %s", msg.Type)
 	}
