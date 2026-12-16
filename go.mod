@@ -6,14 +6,14 @@ require (
 	github.com/blang/semver v3.5.1+incompatible
 	github.com/blang/semver/v4 v4.0.0
 	github.com/fatih/color v1.19.0
-	github.com/gopasspw/gopass v1.17.7
+	github.com/gopasspw/gopass v1.17.8
 	github.com/pquerna/otp v1.5.0
 	github.com/stretchr/testify v1.12.1
 	github.com/twpayne/go-pinentry/v4 v4.0.1
-	github.com/urfave/cli/v3 v3.14.0
-	golang.org/x/exp v0.0.0-20261206190424-7640f1e0f9bf
-	golang.org/x/net v0.64.0
-	golang.org/x/sys v0.50.0
+	github.com/urfave/cli/v3 v3.15.2
+	golang.org/x/exp v0.0.0-20261214193729-c46b427933ef
+	golang.org/x/net v0.65.0
+	golang.org/x/sys v0.51.0
 )
 
 require (
@@ -40,8 +40,8 @@ require (
 	github.com/godbus/dbus/v5 v5.2.4 // indirect
 	github.com/golang/groupcache v0.0.0-20241129210726-2c02b8208cf8 // indirect
 	github.com/google/go-cmp v0.7.0 // indirect
-	github.com/gopasspw/clipboard v0.0.6-0.20261117050150-4c7f24252a9a // indirect
-	github.com/gopasspw/gitconfig v0.0.5 // indirect
+	github.com/gopasspw/clipboard v0.0.6 // indirect
+	github.com/gopasspw/gitconfig v0.0.6 // indirect
 	github.com/hashicorp/golang-lru/v2 v2.0.7 // indirect
 	github.com/jbenet/go-context v0.0.0-20150711004518-d14ea06fba99 // indirect
 	github.com/jezek/xgb v1.3.1 // indirect
@@ -60,12 +60,12 @@ require (
 	github.com/skeema/knownhosts v1.3.3 // indirect
 	github.com/xanzy/ssh-agent v0.3.3 // indirect
 	github.com/xrash/smetrics v0.0.0-20261013231157-39c47d93efba // indirect
-	github.com/zalando/go-keyring v0.2.8 // indirect
+	github.com/zalando/go-keyring v0.2.9 // indirect
 	github.com/zeebo/blake3 v0.3.0 // indirect
 	go.yaml.in/yaml/v3 v3.0.6 // indirect
-	golang.org/x/crypto v0.60.0 // indirect
-	golang.org/x/term v0.48.0 // indirect
-	golang.org/x/text v0.44.0 // indirect
+	golang.org/x/crypto v0.62.0 // indirect
+	golang.org/x/term v0.49.0 // indirect
+	golang.org/x/text v0.45.0 // indirect
 	golang.org/x/xerrors v0.0.0-20240903120638-7835f813f4da // indirect
 	gopkg.in/warnings.v0 v0.1.2 // indirect
 )
