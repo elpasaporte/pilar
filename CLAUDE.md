@@ -4,7 +4,7 @@ Guidance for Claude Code in this repository.
 
 ## What this is
 
-pilar is the native-messaging host of [El Pasaporte](https://github.com/elpasaporte): a copy of [gopass-jsonapi](https://github.com/gopasspw/gopass-jsonapi) with its git history, and messages of its own that puente uses (`getIcons`). GoReleaser builds it on each tag, the tap's `puente-host` formula downloads the archive for the machine, and `puente-setup` registers it as `com.justwatch.gopass`. `AGENTS.md` is upstream's guide to the code and still holds.
+pilar is the native-messaging host of [El Pasaporte](https://github.com/elpasaporte): a copy of [gopass-jsonapi](https://github.com/gopasspw/gopass-jsonapi) with its git history, and messages of its own that puente uses (`getIcons`). GoReleaser builds it on each tag, the tap's `puente-host` formula downloads the archive for the machine, and `puente-setup` registers it as `com.justwatch.gopass`. `AGENTS.md` is upstream's guide to the code and still holds. `README.md` is pilar's own; upstream's README is kept as `docs/upstream.md`, so a change upstream makes to its README goes there on a merge.
 
 ## Commands
 
