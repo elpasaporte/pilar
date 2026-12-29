@@ -10,6 +10,7 @@ import (
 	"time"
 
 	"github.com/blang/semver"
+	"github.com/gopasspw/gopass/pkg/clipboard"
 	"github.com/gopasspw/gopass/pkg/debug"
 	"github.com/gopasspw/gopass/pkg/gopass"
 	"github.com/gopasspw/gopass/pkg/gopass/apimock"
@@ -269,6 +270,14 @@ func TestRespondMessageCreate(t *testing.T) {
 }
 
 func TestCopyToClipboard(t *testing.T) {
+	// Without this, copying starts a detached copy of the running executable to
+	// clear the clipboard later. Here that is the test binary, which Windows
+	// can not delete while it runs.
+	clipboard.SetDefaultUnclipStrategy(clipboard.UnclipStrategyFunc(
+		func(context.Context, clipboard.UnclipRequest) error { return nil },
+	))
+	t.Cleanup(func() { clipboard.SetDefaultUnclipStrategy(nil) })
+
 	secrets := []storedSecret{
 		{[]string{"foo", "bar"}, newSec(t, "20\n")},
 		{[]string{"yamllogin"}, newSec(t, "thesecret\n---\nlogin: muh")},
