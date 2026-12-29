@@ -76,8 +76,12 @@ func (api *API) respondHostQuery(ctx context.Context, msgBytes []byte) error {
 
 	// Passkey entries normally have no password. Filter them before
 	// deciding whether to try the parent domain for password suggestions.
+	// gopass uses the passkeys of other folders and mounts only with
+	// passkey.discover-all-mounts, but they are no passwords either way.
 	passkeys := passkey.NewStore(ctx, api.Store)
-	l = slices.DeleteFunc(slices.Clone(l), passkeys.IsPasskeyName)
+	l = slices.DeleteFunc(slices.Clone(l), func(name string) bool {
+		return passkeys.IsPasskeyName(name) || inPasskeyFolder(name)
+	})
 
 	choices := make([]string, 0, 10)
 
@@ -96,6 +100,15 @@ func (api *API) respondHostQuery(ctx context.Context, msgBytes []byte) error {
 	}
 
 	return sendResponse(choices, api.Writer)
+}
+
+// inPasskeyFolder reports whether a name has the layout of a passkey in any
+// folder: [<any folder>/]passkeys/<rp id>/<account>.
+func inPasskeyFolder(name string) bool {
+	parts := strings.Split(name, "/")
+	n := len(parts)
+
+	return n >= 3 && strings.EqualFold(parts[n-3], passkey.Folder) && parts[n-2] != "" && parts[n-1] != ""
 }
 
 func (api *API) respondQuery(ctx context.Context, msgBytes []byte) error {
