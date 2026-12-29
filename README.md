@@ -14,7 +14,7 @@ pilar answers every message gopass-jsonapi answers, in the same way: `query`, `q
 
 ## Status
 
-The newest release is `v1.17.7-pilar.2`, on gopass-jsonapi 1.17.7. The tap's `puente-host` formula installs it.
+The newest release is `v1.17.7-pilar.3`, on gopass-jsonapi 1.17.7. The tap's `puente-host` formula installs it.
 
 ## Install
 

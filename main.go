@@ -40,6 +40,14 @@ func main() {
 		}
 	}()
 
+	if isUnclip(os.Args) {
+		if err := newUnclipCommand().Run(ctx, os.Args[1:]); err != nil {
+			log.Fatal(err)
+		}
+
+		return
+	}
+
 	gp, err := api.New(ctx)
 	if err != nil {
 		fmt.Printf("Failed to initialize gopass API: %s\n", err)
