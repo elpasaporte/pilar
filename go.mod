@@ -10,7 +10,7 @@ require (
 	github.com/pquerna/otp v1.5.0
 	github.com/stretchr/testify v1.12.1
 	github.com/twpayne/go-pinentry/v4 v4.0.1
-	github.com/urfave/cli/v3 v3.15.2
+	github.com/urfave/cli/v3 v3.16.1
 	golang.org/x/exp v0.0.0-20261214193729-c46b427933ef
 	golang.org/x/net v0.65.0
 	golang.org/x/sys v0.51.0
