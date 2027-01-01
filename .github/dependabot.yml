@@ -13,6 +13,12 @@ updates:
     commit-message:
       prefix: "chore"
       include: "scope"
+    groups:
+      # CodeQL refuses a workflow whose init, autobuild and analyze steps are
+      # not the same version, so one pull request each can never pass.
+      codeql:
+        patterns:
+          - "github/codeql-action/*"
 
   - package-ecosystem: "gomod"
     directory: "/"
